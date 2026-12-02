@@ -9,11 +9,11 @@ export default async function Education({locale}: {locale: Locale}) {
   return (
     <Section id="education">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-      <div className="grid gap-4 md:grid-cols-3">
-        {EDUCATION.map((e, i) => (
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {EDUCATION.map((e) => (
           <article key={e.title.en} className="flex flex-col rounded-2xl border bg-card p-5">
             <div className="mb-4 grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
-              {i === 0 ? <Award className="size-5" /> : <GraduationCap className="size-5" />}
+              {e.certificate ? <Award className="size-5" /> : <GraduationCap className="size-5" />}
             </div>
             <p className="font-mono text-xs text-muted-foreground">{e.period[locale]}</p>
             <h3 className="mt-1 font-semibold leading-snug">{e.title[locale]}</h3>
